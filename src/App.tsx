@@ -14,7 +14,6 @@ import { list, add } from "ionicons/icons";
 import Tab1 from "./pages/Tab1";
 import Tab2 from "./pages/Tab2";
 import Tab3 from "./pages/Tab3";
-import "@aws-amplify/ui-react/styles.css";
 
 /* Core CSS required for Ionic components to work properly */
 import "@ionic/react/css/core.css";
@@ -34,12 +33,6 @@ import "@ionic/react/css/display.css";
 
 /* Theme variables */
 import "./theme/variables.css";
-
-import Amplify from "aws-amplify";
-import { withAuthenticator } from "@aws-amplify/ui-react";
-import awsconfig from "./aws-exports";
-
-Amplify.configure(awsconfig);
 
 setupIonicReact({
   mode: "ios",
@@ -82,4 +75,4 @@ const App: React.FC = () => (
   </IonApp>
 );
 
-export default withAuthenticator(App);
+export default App;

@@ -17,7 +17,7 @@ import {
 } from "@ionic/react";
 import "./Tab2.css";
 import { Field, FieldProps, Formik } from "formik";
-import { API } from "aws-amplify";
+import { createAlias } from "../api";
 import { useState } from "react";
 
 /*
@@ -209,46 +209,31 @@ const Tab2: React.FC = () => {
           onSubmit={async (values) => {
             console.log(values);
             try {
-              const response = await API.post(
-                "workmailinterfaceapi",
-                "/aliases",
-                {
-                  body: {
-                    aliasName: generateGroupName(
-                      values.aliasName,
-                      values.accountType,
-                      values.randomize
-                    ),
-                    email: generateEmail(
-                      values.aliasName,
-                      values.accountType,
-                      values.randomize
-                    ),
-                  },
-                }
+              const email = generateEmail(
+                values.aliasName,
+                values.accountType,
+                values.randomize
+              );
+              await createAlias(
+                generateGroupName(
+                  values.aliasName,
+                  values.accountType,
+                  values.randomize
+                ),
+                email
               );
 
-              if (response.error === undefined) {
-                navigator.clipboard.writeText(
-                  generateEmail(
-                    values.aliasName,
-                    values.accountType,
-                    values.randomize
-                  )
-                );
-                presentResponseToast(
-                  "Alias Created Successfully, Copied To Clipboard",
-                  false
-                );
-                setRandomId(generateRandomId());
-              } else {
-                presentResponseToast(response.error.message, true);
-              }
+              navigator.clipboard.writeText(email);
+              presentResponseToast(
+                "Alias Created Successfully, Copied To Clipboard",
+                false
+              );
+              setRandomId(generateRandomId());
             } catch (e) {
               console.log(e);
               if (e instanceof Error) {
                 console.log(e);
-                presentResponseToast("Group already exists", true);
+                presentResponseToast(e.message, true);
               }
             }
           }}

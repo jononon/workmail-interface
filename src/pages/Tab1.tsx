@@ -17,7 +17,7 @@ import ExploreContainer from "../components/ExploreContainer";
 import "./Tab1.css";
 import { useEffect, useState } from "react";
 import { AliasInfo } from "../types";
-import { API } from "aws-amplify";
+import { getAliases } from "../api";
 import { clipboardOutline } from "ionicons/icons";
 
 const colorForState = (state: string) => {
@@ -49,17 +49,7 @@ const Tab1: React.FC = () => {
 
   console.log(aliases);
   useEffect(() => {
-    // Create an scoped async function in the hook
-    async function getAliases() {
-      const aliases = (await API.get(
-        "workmailinterfaceapi",
-        "/aliases",
-        {}
-      )) as Array<AliasInfo>;
-      setAliases(aliases);
-    }
-    // Execute the created function directly
-    getAliases();
+    getAliases().then(setAliases);
   }, []);
 
   return (
